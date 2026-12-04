@@ -86,6 +86,37 @@ body {
 	outline-offset: -6px;
 }
 
+/* Les liens du menu s'arrêtent sous l'en-tête collé en haut (120px) */
+section[id] {
+	scroll-margin-top: 120px;
+}
+
+/* Boutons d'appel à l'action */
+.cta {
+	display: inline-block;
+	padding: .75em 1.5em;
+	background-color: #fff;
+	color: #000;
+	font-size: 14px;
+	text-decoration: none;
+}
+.cta:hover {
+	background-color: #000;
+	color: #fff;
+}
+.cta:focus-visible {
+	outline: 3px solid #000;
+	outline-offset: 3px;
+}
+.services__cta {
+	/* au-dessus de la bande de décor foncée */
+	position: relative;
+	z-index: 1;
+	text-align: center;
+	margin: 0;
+	padding-bottom: 2em;
+}
+
 #about {
 	display: flex;
 	background-color: #F6D2B8;
@@ -379,6 +410,12 @@ input[type="submit"] {
 }
 
 @media all and (max-width: 1000px) {
+	#about-me {
+		text-align: center;
+	}
+	#about-me p {
+		text-align: left;
+	}
 	#about{
 		flex-direction: column;
 
@@ -438,6 +475,10 @@ input[type="submit"] {
 }
 
 @media all and (max-width: 650px) {
+	/* en-tête plus haut sur deux lignes */
+	section[id] {
+		scroll-margin-top: 180px;
+	}
 	/* Petit écran : la photo prend la largeur, les flèches passent en bas */
 	.modal-body .lightboxImage {
 		max-width: calc(100vw - 2rem);
