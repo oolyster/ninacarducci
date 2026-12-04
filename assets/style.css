@@ -54,14 +54,13 @@ body {
 	object-fit: cover;
 }
 
-/* Flèches du carrousel : rond sombre pour rester visibles sur les photos claires */
+/* Flèches du carrousel : carré sombre pour rester visibles sur les photos claires */
 .carousel-control-prev, .carousel-control-next {
 	opacity: 1;
 }
 .carousel-control-prev-icon, .carousel-control-next-icon {
 	width: 3rem;
 	height: 3rem;
-	border-radius: 50%;
 	background-color: rgba(0, 0, 0, 0.6);
 	background-size: 50%;
 }
