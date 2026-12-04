@@ -22,6 +22,11 @@ body {
 	font-size: 26px;
 }
 
+.brand__baseline {
+	font-size: 14px;
+	margin-bottom: 0;
+}
+
 .nav ul {
 	display: flex;
 	list-style-type: none;
@@ -90,7 +95,7 @@ body {
 	font-style: italic;
 	width: 60%;
 }
-#about-me p {
+#about-me p:not(.about-me__introduction) {
 	width: 80%;
 	font-size: 14px;
 }
@@ -249,6 +254,22 @@ input[type="submit"] {
 	padding: .5em 1em
 }
 
+.site-footer {
+	background-color: white;
+	text-align: center;
+	padding: 3em 1em;
+	font-size: 14px;
+}
+.site-footer__name {
+	font-size: 18px;
+}
+.site-footer a {
+	color: #000;
+}
+.site-footer p:last-child {
+	margin-bottom: 0;
+}
+
 @media all and (max-width: 1180px) {
 	.picture {
 		flex : 2;
@@ -260,7 +281,8 @@ input[type="submit"] {
 		margin-top: 0;
 		margin-bottom: 1em;
 	}
-	#about-me h6, #about-me p {
+	#about-me .about-me__introduction,
+	#about-me p:not(.about-me__introduction) {
 		width: 100%;
 	}
 }
@@ -327,6 +349,7 @@ input[type="submit"] {
 @media all and (max-width: 650px) {
 	.top-header {
 		flex-direction: column;
+		text-align: center;
 		padding-inline: 0;
 	}
 	.top-header .nav, .top-header .nav ul {
