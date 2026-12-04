@@ -49,6 +49,9 @@ body {
 
 .carousel-item img {
 	height: auto;
+	/* 120px = hauteur de l'en-tête : le carrousel tient dans l'écran */
+	max-height: calc(100vh - 120px);
+	object-fit: cover;
 }
 
 #about {
