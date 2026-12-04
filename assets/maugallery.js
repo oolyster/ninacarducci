@@ -57,6 +57,23 @@
       }
     });
 
+    // Clavier : Entrée ou Espace ouvre la photo sélectionnée
+    $(".gallery-item").on("keydown", function(event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        $(this).trigger("click");
+      }
+    });
+
+    // Clavier : les flèches gauche et droite changent de photo dans la lightbox
+    $(".gallery").on("keydown", ".modal", event => {
+      if (event.key === "ArrowLeft") {
+        $.fn.mauGallery.methods.prevImage();
+      } else if (event.key === "ArrowRight") {
+        $.fn.mauGallery.methods.nextImage();
+      }
+    });
+
     $(".gallery").on("click", ".nav-link", $.fn.mauGallery.methods.filterByTag);
     $(".gallery").on("click", ".mg-prev", () =>
       $.fn.mauGallery.methods.prevImage(options.lightboxId)
@@ -111,13 +128,21 @@
     responsiveImageItem(element) {
       if (element.prop("tagName") === "IMG") {
         element.addClass("img-fluid");
+        element.attr({
+          tabindex: 0,
+          role: "button",
+          "aria-label": `Agrandir la photo : ${element.attr("alt")}`
+        });
       }
     },
     openLightBox(element, lightboxId) {
       $(`#${lightboxId}`)
         .find(".lightboxImage")
-        .attr("src", element.attr("src"));
-      $(`#${lightboxId}`).modal("toggle");
+        .attr({ src: element.attr("src"), alt: element.attr("alt") });
+      // À la fermeture, on revient sur la miniature ouverte
+      $(`#${lightboxId}`)
+        .one("hidden.bs.modal", () => element.trigger("focus"))
+        .modal("toggle");
     },
     prevImage() {
       let activeImage = null;
@@ -126,7 +151,7 @@
           activeImage = $(this);
         }
       });
-      let activeTag = $(".tags-bar span.active-tag").data("images-toggle");
+      let activeTag = $(".tags-bar .active-tag").data("images-toggle");
       let imagesCollection = [];
       if (activeTag === "all") {
         $(".item-column").each(function() {
@@ -156,7 +181,10 @@
       next =
         imagesCollection[index] ||
         imagesCollection[imagesCollection.length - 1];
-      $(".lightboxImage").attr("src", $(next).attr("src"));
+      $(".lightboxImage").attr({
+        src: $(next).attr("src"),
+        alt: $(next).attr("alt")
+      });
     },
     nextImage() {
       let activeImage = null;
@@ -165,7 +193,7 @@
           activeImage = $(this);
         }
       });
-      let activeTag = $(".tags-bar span.active-tag").data("images-toggle");
+      let activeTag = $(".tags-bar .active-tag").data("images-toggle");
       let imagesCollection = [];
       if (activeTag === "all") {
         $(".item-column").each(function() {
@@ -193,25 +221,29 @@
         }
       });
       next = imagesCollection[index] || imagesCollection[0];
-      $(".lightboxImage").attr("src", $(next).attr("src"));
+      $(".lightboxImage").attr({
+        src: $(next).attr("src"),
+        alt: $(next).attr("alt")
+      });
     },
     createLightBox(gallery, lightboxId, navigation) {
       gallery.append(`<div class="modal fade" id="${
         lightboxId ? lightboxId : "galleryLightbox"
-      }" tabindex="-1" role="dialog" aria-hidden="true">
-                <div class="modal-dialog" role="document">
+      }" tabindex="-1" role="dialog" aria-label="Photo agrandie" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered" role="document">
                     <div class="modal-content">
                         <div class="modal-body">
+                            <button type="button" class="mg-button mg-close" data-bs-dismiss="modal" aria-label="Fermer">&times;</button>
                             ${
                               navigation
-                                ? '<div class="mg-prev" style="cursor:pointer;position:absolute;top:50%;left:-15px;background:white;"><</div>'
-                                : '<span style="display:none;" />'
+                                ? '<button type="button" class="mg-button mg-prev" aria-label="Photo précédente">&lt;</button>'
+                                : ""
                             }
-                            <img class="lightboxImage img-fluid" alt="Contenu de l'image affichée dans la modale au clique"/>
+                            <img class="lightboxImage img-fluid" alt=""/>
                             ${
                               navigation
-                                ? '<div class="mg-next" style="cursor:pointer;position:absolute;top:50%;right:-15px;background:white;}">></div>'
-                                : '<span style="display:none;" />'
+                                ? '<button type="button" class="mg-button mg-next" aria-label="Photo suivante">&gt;</button>'
+                                : ""
                             }
                         </div>
                     </div>
@@ -220,10 +252,10 @@
     },
     showItemTags(gallery, position, tags) {
       var tagItems =
-        '<li class="nav-item"><span class="nav-link active active-tag"  data-images-toggle="all">Tous</span></li>';
+        '<li class="nav-item"><button type="button" class="nav-link active active-tag" aria-pressed="true" data-images-toggle="all">Tous</button></li>';
       $.each(tags, function(index, value) {
         tagItems += `<li class="nav-item active">
-                <span class="nav-link"  data-images-toggle="${value}">${value}</span></li>`;
+                <button type="button" class="nav-link" aria-pressed="false" data-images-toggle="${value}">${value}</button></li>`;
       });
       var tagsRow = `<ul class="my-4 tags-bar nav nav-pills">${tagItems}</ul>`;
 
@@ -239,8 +271,12 @@
       if ($(this).hasClass("active-tag")) {
         return;
       }
-      $(".active.active-tag").removeClass("active active-tag");
-      $(this).addClass("active-tag active");
+      $(".active.active-tag")
+        .removeClass("active active-tag")
+        .attr("aria-pressed", "false");
+      $(this)
+        .addClass("active-tag active")
+        .attr("aria-pressed", "true");
 
       var tag = $(this).data("images-toggle");
 

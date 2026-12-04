@@ -156,14 +156,70 @@ body {
 	object-fit: cover;
 	padding: .5em;
 }
-.mg-prev, .mg-next {
-	width: 30px;
-	height: 30px;
-	border-radius: 00%;
+.gallery-item {
+	cursor: pointer;
+}
+.gallery-item:focus-visible {
+	outline: 3px solid #000;
+	outline-offset: -4px;
+}
+
+/* Lightbox : la fenêtre occupe tout l'écran, les boutons restent sur ses bords */
+.gallery .modal-dialog {
+	max-width: none;
+	height: 100%;
+	margin: 0;
+}
+.gallery .modal-content {
+	height: 100%;
+	background: transparent;
+	border: none;
+	/* le clic à côté de la photo traverse et ferme la fenêtre */
+	pointer-events: none;
+}
+.gallery .modal-body {
+	/* 980px = photo la plus large, + son cadre et la place des boutons */
+	width: 100%;
+	max-width: calc(980px + 11.5rem);
+	margin-inline: auto;
+	display: flex;
 	justify-content: center;
 	align-items: center;
-	display: flex;
-	font-size: 24px;
+}
+/* Cadre blanc d'épaisseur constante, ajusté à la photo */
+.modal-body .lightboxImage {
+	max-width: calc(100vw - 10rem);
+	max-height: calc(100vh - 8rem);
+	border: 1rem solid #fff;
+	pointer-events: auto;
+}
+.mg-button {
+	position: absolute;
+	width: 2.75rem;
+	height: 2.75rem;
+	border: none;
+	background-color: #fff;
+	color: #000;
+	font-size: 1.5rem;
+	line-height: 1;
+	pointer-events: auto;
+}
+.mg-button:focus-visible {
+	outline: 3px solid #000;
+	outline-offset: 2px;
+}
+.mg-close {
+	top: 1rem;
+	right: 1rem;
+}
+.mg-prev, .mg-next {
+	top: calc(50% - 1.375rem);
+}
+.mg-prev {
+	left: 1rem;
+}
+.mg-next {
+	right: 1rem;
 }
 
 .quote {
@@ -367,6 +423,16 @@ input[type="submit"] {
 }
 
 @media all and (max-width: 650px) {
+	/* Petit écran : la photo prend la largeur, les flèches passent en bas */
+	.modal-body .lightboxImage {
+		max-width: calc(100vw - 2rem);
+		max-height: calc(100vh - 10rem);
+		border-width: .5rem;
+	}
+	.mg-prev, .mg-next {
+		top: auto;
+		bottom: 1rem;
+	}
 	.top-header {
 		flex-direction: column;
 		text-align: center;
