@@ -70,6 +70,22 @@ body {
 	outline: 3px solid #fff;
 }
 
+.carousel-pause {
+	position: absolute;
+	right: 1rem;
+	bottom: 1rem;
+	z-index: 3;
+	width: 3rem;
+	height: 3rem;
+	border: none;
+	background-color: rgba(0, 0, 0, 0.6);
+	color: #fff;
+}
+.carousel-pause:focus-visible {
+	outline: 3px solid #fff;
+	outline-offset: -6px;
+}
+
 #about {
 	display: flex;
 	background-color: #F6D2B8;
