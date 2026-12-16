@@ -6,6 +6,7 @@ body {
 	font-family: 'Inter';
 	font-style: normal;
 }
+/* MODIF ergo : en-tête collé en haut de la page (sticky, fond blanc) */
 .top-header {
 	background-color: white;
 	position: sticky;
@@ -22,6 +23,7 @@ body {
 	font-size: 26px;
 }
 
+/* MODIF seo (ajout) : sous-titre « Photographe à Bordeaux » sous le nom */
 .brand__baseline {
 	font-size: 14px;
 	margin-bottom: 0;
@@ -38,6 +40,7 @@ body {
 	padding-inline: 10px;
 }
 
+/* MODIF seo : style des liens du menu et de l'icône Instagram (le menu a maintenant de vrais liens) */
 .nav a {
 	text-decoration: none;
 	color: #000
@@ -47,6 +50,7 @@ body {
 	width: 20px;
 }
 
+/* MODIF ergo (ajout) : le carrousel tient dans l'écran (hauteur max = écran moins en-tête) */
 .carousel-item img {
 	height: auto;
 	/* 120px = hauteur de l'en-tête : le carrousel tient dans l'écran */
@@ -54,7 +58,7 @@ body {
 	object-fit: cover;
 }
 
-/* Flèches du carrousel : carré sombre pour rester visibles sur les photos claires */
+/* MODIF a11y : flèches du carrousel en carré sombre, visibles sur les photos claires */
 .carousel-control-prev, .carousel-control-next {
 	opacity: 1;
 }
@@ -64,12 +68,13 @@ body {
 	background-color: rgba(0, 0, 0, 0.6);
 	background-size: 50%;
 }
-/* Repère visible quand la flèche est sélectionnée au clavier */
+/* MODIF a11y : repère visible quand la flèche est sélectionnée au clavier */
 .carousel-control-prev:focus-visible span,
 .carousel-control-next:focus-visible span {
 	outline: 3px solid #fff;
 }
 
+/* MODIF a11y (ajout) : bouton pause du carrousel */
 .carousel-pause {
 	position: absolute;
 	right: 1rem;
@@ -86,12 +91,12 @@ body {
 	outline-offset: -6px;
 }
 
-/* Les liens du menu s'arrêtent sous l'en-tête collé en haut (120px) */
+/* MODIF ergo : les liens du menu s'arrêtent sous l'en-tête collé en haut (120px) */
 section[id] {
 	scroll-margin-top: 120px;
 }
 
-/* Boutons d'appel à l'action */
+/* MODIF ergo (ajout) : boutons d'appel à l'action (Contactez-moi, Demander un devis) */
 .cta {
 	display: inline-block;
 	padding: .75em 1.5em;
@@ -108,6 +113,7 @@ section[id] {
 	outline: 3px solid #000;
 	outline-offset: 3px;
 }
+/* MODIF ergo (ajout) : bouton Demander un devis, centré au-dessus de la bande foncée */
 .services__cta {
 	/* au-dessus de la bande de décor foncée */
 	position: relative;
@@ -142,6 +148,7 @@ section[id] {
 	z-index: 0;
 }
 
+/* MODIF perf : height auto, garde les proportions maintenant que le HTML donne width et height */
 .picture img {
 	width: 100%;
 	height: auto;
@@ -176,6 +183,7 @@ section[id] {
 .gallery .nav {
 	justify-content: center;
 }
+/* MODIF a11y : filtre actif en texte noir sur fond doré (le blanc était illisible, erreur de contraste) */
 .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
 	color: #000;
 	background-color: #BEB45A;
@@ -202,6 +210,7 @@ section[id] {
 	object-fit: cover;
 	padding: .5em;
 }
+/* MODIF a11y (ajout) : pointeur sur les miniatures, contour visible au clavier */
 .gallery-item {
 	cursor: pointer;
 }
@@ -210,7 +219,7 @@ section[id] {
 	outline-offset: -4px;
 }
 
-/* Lightbox : la fenêtre occupe tout l'écran, les boutons restent sur ses bords */
+/* MODIF a11y et ergo : lightbox jusqu'à .mg-next (fenêtre plein écran, boutons sur les bords, cadre blanc constant) */
 .gallery .modal-dialog {
 	max-width: none;
 	height: 100%;
@@ -354,6 +363,7 @@ form {
 	align-items: flex-start;
 }
 
+/* MODIF ergo : champs plus clairs que le fond (blanc à 70 %), idem pour textarea */
 form input {
 	width: 100%;
 	background-color: rgba(255, 255, 255, 0.7);
@@ -371,11 +381,13 @@ form textarea {
 	font-size: 1.2em;
 	margin-bottom: 20px;
 }
+/* MODIF : sélecteur corrigé (avant : submit, une balise qui n'existe pas) */
 input[type="submit"] {
 	background-color: #BEB45A;
 	padding: .5em 1em
 }
 
+/* MODIF seo (ajout) : pied de page avec les coordonnées */
 .site-footer {
 	background-color: white;
 	text-align: center;
@@ -475,11 +487,11 @@ input[type="submit"] {
 }
 
 @media all and (max-width: 650px) {
-	/* en-tête plus haut sur deux lignes */
+	/* MODIF ergo : en-tête plus haut sur deux lignes */
 	section[id] {
 		scroll-margin-top: 180px;
 	}
-	/* Petit écran : la photo prend la largeur, les flèches passent en bas */
+	/* MODIF ergo : petit écran, la photo prend la largeur, les flèches passent en bas */
 	.modal-body .lightboxImage {
 		max-width: calc(100vw - 2rem);
 		max-height: calc(100vh - 10rem);

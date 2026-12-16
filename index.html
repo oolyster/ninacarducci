@@ -2,13 +2,16 @@
 <html lang="fr">
 
 <head>
+	<!-- MODIF seo : lang="fr" sur la balise html, charset placé en premier -->
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<!-- MODIF seo (ajout) : titre et description de la page, absents au départ -->
 	<title>Nina Carducci, photographe à Bordeaux | Portrait, mariage</title>
 	<meta name="description" content="Photographe à Bordeaux, Nina Carducci réalise vos portraits, mariages, concerts et photos d'entreprise. Retouches et albums. Réponse sous 24 h.">
+	<!-- MODIF bonnes pratiques (ajout) : icône d'onglet, évite l'erreur 404 sur favicon.ico -->
 	<link rel="icon" href="./assets/favicon.png" type="image/png">
 
-	<!-- Open Graph : aperçu lors d'un partage sur les réseaux sociaux -->
+	<!-- MODIF seo (ajout) : Open Graph, aperçu lors d'un partage sur les réseaux sociaux -->
 	<meta property="og:type" content="website">
 	<meta property="og:locale" content="fr_FR">
 	<meta property="og:site_name" content="Nina Carducci">
@@ -20,14 +23,14 @@
 	<meta property="og:image:height" content="630">
 	<meta property="og:image:alt" content="Mariés s’embrassant au milieu de leurs invités">
 
-	<!-- Twitter Card : aperçu sur X (Twitter) -->
+	<!-- MODIF seo (ajout) : Twitter Card, aperçu sur X (Twitter) -->
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="Nina Carducci, photographe à Bordeaux">
 	<meta name="twitter:description" content="Portraits, mariages, concerts et photos d'entreprise à Bordeaux et en Gironde.">
 	<meta name="twitter:image" content="https://oolyster.github.io/ninacarducci/assets/images/partage.jpg">
 	<meta name="twitter:image:alt" content="Mariés s’embrassant au milieu de leurs invités">
 
-	<!-- Schema.org : informations sur l'entreprise pour les moteurs de recherche -->
+	<!-- MODIF seo (ajout) : Schema.org, fiche de l'entreprise pour les moteurs de recherche (référencement local) -->
 	<script type="application/ld+json">
 	{
 		"@context": "https://schema.org",
@@ -56,18 +59,22 @@
 	}
 	</script>
 
+	<!-- MODIF perf : Bootstrap minifié (.min) au lieu de bootstrap.css -->
 	<link rel="stylesheet" href="./assets/bootstrap/bootstrap.min.css">
-	<link rel="stylesheet" href="./assets/style.css">
+	<link rel="stylesheet" href="./assets/style.min.css">
+	<!-- MODIF perf : police Google sans blocage (preconnect, puis media print qui passe à all au chargement) -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Inter&family=Spectral:ital,wght@0,400;1,300;1,400;1,800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+	<!-- MODIF perf : scripts en defer ; jQuery d'abord (Bootstrap et la galerie en dépendent), Bootstrap minifié -->
 	<script defer src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
 	<script defer src="./assets/bootstrap/bootstrap.bundle.min.js"></script>
-	<script defer src="./assets/maugallery.js"></script>
-	<script defer src="./assets/scripts.js"></script>
+	<script defer src="./assets/maugallery.min.js"></script>
+	<script defer src="./assets/scripts.min.js"></script>
 </head>
 
 <body>
+	<!-- MODIF seo : header, nav, main, section, footer à la place des div ; un seul h1 ; menu avec de vrais liens vers les sections -->
 	<header class="top-header">
 		<div class="brand">
 			<h1 class="h3 name">Nina Carducci</h1>
@@ -87,9 +94,11 @@
 		<div id="header">
 
 			<div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+				<!-- MODIF a11y (ajout) : bouton pause du carrousel (voir scripts.js) -->
 				<button type="button" class="carousel-pause" aria-label="Mettre le diaporama en pause">
 					<span aria-hidden="true">&#10074;&#10074;</span>
 				</button>
+				<!-- MODIF a11y : puces et flèches nommées en français (aria-label), textes masqués en anglais supprimés -->
 				<div class="carousel-indicators">
 					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Afficher la photo 1"></button>
 					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Afficher la photo 2"></button>
@@ -97,6 +106,7 @@
 				</div>
 				<div class="carousel-inner">
 					<div class="carousel-item active">
+						<!-- MODIF perf : images WebP, srcset (3 tailles), width et height ; fetchpriority high sur la 1re (LCP), lazy sur les suivantes ; alt descriptifs (seo) -->
 						<img src="./assets/images/slider/ryoji-iwata-wUZjnOv7t0g-unsplash-1280.webp" srcset="./assets/images/slider/ryoji-iwata-wUZjnOv7t0g-unsplash-640.webp 640w, ./assets/images/slider/ryoji-iwata-wUZjnOv7t0g-unsplash-1280.webp 1280w, ./assets/images/slider/ryoji-iwata-wUZjnOv7t0g-unsplash-1920.webp 1920w" sizes="100vw" width="1920" height="888" fetchpriority="high" class="d-block w-100" alt="Homme en costume traversant un passage piéton">
 					</div>
 					<div class="carousel-item">
@@ -116,19 +126,23 @@
 		</div>
 		<section id="about">
 			<div class="picture left">
+				<!-- MODIF perf : image WebP, srcset et sizes, width et height ; alt descriptif (seo) -->
 				<img src="./assets/images/nina-800.webp" srcset="./assets/images/nina-400.webp 400w, ./assets/images/nina-800.webp 800w" sizes="(max-width: 650px) 80vw, (max-width: 1000px) 50vw, 33vw" width="800" height="798" alt="Portrait de Nina Carducci, photographe à Bordeaux">
 			</div>
 			<div id="about-me">
+				<!-- MODIF seo : titres dans l'ordre (h2 au lieu de h3), classe h3 = apparence d'origine ; fautes corrigées (prédestinée) -->
 				<h2 class="h3 about-me__title">À propos de moi</h2>
 				<p class="h6 about-me__introduction">Devenir photographe était pour moi une évidence. Comme si j’y étais prédestinée. Saisir un moment, une émotion, une situation, un endroit, une lumière et les rendre immortels, voilà ce qui me fait vibrer.</p>
 				<p>Nous passons notre vie à chercher le bonheur, et lorsque nous y touchons, nous n’avons qu’une envie : le figer au travers de photographies pour le savourer avec les personnes qui sont importantes à nos yeux, ou le partager au plus grand nombre.
 					C’est ce que je vous propose : saisir ces merveilleux moments au travers de mon regard, mon approche, ma technique. Rendre ces moments immortels, afin que vous puissiez y puiser de l’amour, du bonheur, de la tendresse et de lumière à chaque fois que vous poserez les yeux sur vos photos.</p>
+				<!-- MODIF ergo (ajout) : bouton Contactez-moi -->
 				<a class="cta" href="#contact">Contactez-moi</a>
 			</div>
 		</section>
 		<section id="gallery">
 			<h2 class="h3 title">Portfolio</h2>
 			<div class="container py-3">
+				<!-- MODIF perf : photos WebP, width et height, loading lazy ; alt descriptifs (seo, a11y) -->
 				<div class="gallery" style="display: none">
 					<img data-gallery-tag="Concert" class="gallery-item" src="./assets/images/gallery/concerts/aaron-paul-wnX-fXzB6Cw-unsplash.webp" width="600" height="800" loading="lazy" alt="Salle de concert baignée d’une lumière orange" />
 					<img data-gallery-tag="Entreprises" class="gallery-item" src="./assets/images/gallery/entreprise/ali-morshedlou-WMD64tMfc4k-unsplash.webp" width="600" height="900" loading="lazy" alt="Portrait d’un homme en costume, bras croisés" />
@@ -144,6 +158,7 @@
 			<div class="quote">
 				<figure>
 					<blockquote>
+						<!-- MODIF seo : citation en p.h1 au lieu d'un titre h1 (un seul h1 par page) -->
 						<p class="h1 quote__text">Un portrait n’est pas une ressemblance. Dès lors qu’une émotion ou qu’un fait est traduit en photo, il cesse d’être un fait pour devenir une opinion. L’inexactitude n’existe pas en photographie. Toutes les photos sont exactes. Aucune d’elles n’est la vérité.</p>
 					</blockquote>
 					<figcaption class="quote__author">- Richard Avedon</figcaption>
@@ -154,10 +169,12 @@
 			<h2 class="h3 title">Mes services</h2>
 			<div class="container">
 				<div class="service">
+					<!-- MODIF seo : « Île-de-France » remplacé par « Bordeaux et Gironde » (à faire confirmer par Nina) -->
 					<div class="service__description">
 						<h3>Shooting photo</h3>
 						<p>Pour capturer vos moments les plus précieux et garder un souvenir impérissable. Je me déplace à Bordeaux et en Gironde pour réaliser vos photos</p>
 					</div>
+					<!-- MODIF a11y : prix en h4, de vrais titres (WAVE) -->
 					<div class="service__price">
 						<h4 class="h4">350€/demi journée</h4>
 						<span>Matériel, déplacement inclus</span>
@@ -185,11 +202,13 @@
 					</div>
 				</div>
 			</div>
+			<!-- MODIF ergo (ajout) : bouton Demander un devis -->
 			<p class="services__cta"><a class="cta" href="#contact">Demander un devis</a></p>
 		</section>
 		<div class="quote">
 			<figure>
 				<blockquote>
+					<!-- MODIF seo : citation en p.h1 au lieu d'un titre h1 (un seul h1 par page) -->
 					<p class="h1 quote__text">De manière inconsciente, je crois, je guette un regard, une expression, des traits ou une nostalgie capable de résumer ou plus exactement de révéler une vie</p>
 				</blockquote>
 				<figcaption class="quote__author">- Richard Avedon</figcaption>
@@ -198,9 +217,11 @@
 		<section id="contact">
 			<div class="container">
 				<div class="form-container">
+					<!-- MODIF seo : h2 ; faute corrigée (répondrai) -->
 					<h2 class="h3">Une question ? Une demande de devis ?</h2>
 					<p> N’hésitez pas à m’écrire ! Je vous répondrai en moins de 24 heures</p>
 					<p>Tous les champs sont obligatoires.</p>
+					<!-- MODIF a11y : labels reliés aux champs (for et id), autocomplete, required ; <submit> n'existe pas, remplacé par input type=submit -->
 					<form action="" method="post">
 						<label for="nom">Nom</label>
 						<input type="text" name="nom" id="nom" autocomplete="name" required>
@@ -212,11 +233,13 @@
 					</form>
 				</div>
 				<div class="picture right">
+					<!-- MODIF perf : image WebP, srcset, lazy ; alt vide car image décorative (a11y) -->
 					<img src="./assets/images/camera-800.webp" srcset="./assets/images/camera-400.webp 400w, ./assets/images/camera-800.webp 800w" sizes="(max-width: 650px) 80vw, (max-width: 1000px) 50vw, 33vw" width="800" height="798" loading="lazy" alt="">
 				</div>
 			</div>
 		</section>
 	</main>
+	<!-- MODIF seo (ajout) : pied de page avec les coordonnées (référencement local), à garder identiques au JSON-LD du head -->
 	<footer class="site-footer">
 		<p class="site-footer__name">Nina Carducci, photographe à Bordeaux</p>
 		<address>

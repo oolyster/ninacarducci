@@ -57,7 +57,7 @@
       }
     });
 
-    // Clavier : Entrée ou Espace ouvre la photo sélectionnée
+    // MODIF a11y (ajout) : clavier, Entrée ou Espace ouvre la photo sélectionnée
     $(".gallery-item").on("keydown", function(event) {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
@@ -65,7 +65,7 @@
       }
     });
 
-    // Clavier : les flèches gauche et droite changent de photo dans la lightbox
+    // MODIF a11y (ajout) : clavier, les flèches gauche et droite changent de photo dans la lightbox
     $(".gallery").on("keydown", ".modal", event => {
       if (event.key === "ArrowLeft") {
         $.fn.mauGallery.methods.prevImage();
@@ -128,6 +128,7 @@
     responsiveImageItem(element) {
       if (element.prop("tagName") === "IMG") {
         element.addClass("img-fluid");
+        // MODIF a11y (ajout) : la miniature devient un bouton (tabindex, role, aria-label)
         element.attr({
           tabindex: 0,
           role: "button",
@@ -138,8 +139,9 @@
     openLightBox(element, lightboxId) {
       $(`#${lightboxId}`)
         .find(".lightboxImage")
+        // MODIF a11y : l'alt de la photo agrandie suit la photo ouverte
         .attr({ src: element.attr("src"), alt: element.attr("alt") });
-      // À la fermeture, on revient sur la miniature ouverte
+      // MODIF a11y (ajout) : à la fermeture, le focus revient sur la miniature ouverte
       $(`#${lightboxId}`)
         .one("hidden.bs.modal", () => element.trigger("focus"))
         .modal("toggle");
@@ -151,6 +153,7 @@
           activeImage = $(this);
         }
       });
+      // MODIF a11y : sélecteur sans « span », les filtres sont maintenant des boutons
       let activeTag = $(".tags-bar .active-tag").data("images-toggle");
       let imagesCollection = [];
       if (activeTag === "all") {
@@ -181,6 +184,7 @@
       next =
         imagesCollection[index] ||
         imagesCollection[imagesCollection.length - 1];
+      // MODIF a11y : l'alt est mis à jour avec la photo
       $(".lightboxImage").attr({
         src: $(next).attr("src"),
         alt: $(next).attr("alt")
@@ -193,6 +197,7 @@
           activeImage = $(this);
         }
       });
+      // MODIF a11y : sélecteur sans « span », les filtres sont maintenant des boutons
       let activeTag = $(".tags-bar .active-tag").data("images-toggle");
       let imagesCollection = [];
       if (activeTag === "all") {
@@ -221,11 +226,13 @@
         }
       });
       next = imagesCollection[index] || imagesCollection[0];
+      // MODIF a11y : l'alt est mis à jour avec la photo
       $(".lightboxImage").attr({
         src: $(next).attr("src"),
         alt: $(next).attr("alt")
       });
     },
+    // MODIF a11y : dialogue nommé ; boutons Fermer (ajout), précédent et suivant en vrais <button> (avant : div avec styles en ligne)
     createLightBox(gallery, lightboxId, navigation) {
       gallery.append(`<div class="modal fade" id="${
         lightboxId ? lightboxId : "galleryLightbox"
@@ -250,6 +257,7 @@
                 </div>
             </div>`);
     },
+    // MODIF a11y : filtres en <button> avec aria-pressed (avant : span)
     showItemTags(gallery, position, tags) {
       var tagItems =
         '<li class="nav-item"><button type="button" class="nav-link active active-tag" aria-pressed="true" data-images-toggle="all">Tous</button></li>';
@@ -267,6 +275,7 @@
         console.error(`Unknown tags position: ${position}`);
       }
     },
+    // MODIF a11y : aria-pressed mis à jour au clic
     filterByTag() {
       if ($(this).hasClass("active-tag")) {
         return;
